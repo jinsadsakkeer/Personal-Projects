@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IT Helpdesk Assistant</title>
+<body style="font-family:sans-serif;max-width:600px;margin:auto;padding:1em">
+<h2>IT Helpdesk Assistant</h2>
+<p>1. Upload a guide (PDF or TXT): <input type="file" id="f"> <button onclick="up()">Upload</button></p>
+<p>2. Ask: <input id="q" size="40"> <button onclick="ask()">Ask</button></p>
+<pre id="out" style="white-space:pre-wrap"></pre>
+<script>
+const show = d => out.textContent = d.answer ? d.answer + (d.source ? "\nSource: " + d.source : "") : JSON.stringify(d);
+async function up(){const b=new FormData();b.append("file",f.files[0]);show(await (await fetch("/documents",{method:"POST",body:b})).json())}
+async function ask(){show(await (await fetch("/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:q.value})})).json())}
+</script>
