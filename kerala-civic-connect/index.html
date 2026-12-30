@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kerala Civic Connect</title>
+<style>body{font-family:sans-serif;max-width:600px;margin:auto;padding:1em}input,select,textarea,button{width:100%;box-sizing:border-box;margin:4px 0;padding:8px}pre{white-space:pre-wrap}</style>
+<h2>Kerala Civic Connect</h2>
+<select id="district"><!--districts--></select>
+<input id="place" placeholder="Place">
+<textarea id="text" placeholder="പരാതി / Complaint"></textarea>
+<button onclick="send()">Submit complaint</button>
+<input id="cid" type="number" placeholder="Complaint number">
+<button onclick="show('/complaints/'+cid.value)">Track</button>
+<button onclick="show('/stats')">Statistics</button>
+<pre id="out"></pre>
+<script>
+async function show(url,opts){out.textContent=JSON.stringify(await (await fetch(url,opts)).json(),null,2)}
+function send(){show("/complaints",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({district:district.value,place:place.value,text:text.value})})}
+</script>

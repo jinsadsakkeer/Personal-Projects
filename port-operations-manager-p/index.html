@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Port Operations Manager</title>
+<body style="font-family:sans-serif;max-width:600px;margin:auto;padding:1em">
+<h2>Port Operations Manager</h2>
+<p><input id="vessel" placeholder="Ship name"> <input id="length" type="number" placeholder="Length (m)"></p>
+<p>Arrival <input id="eta" type="datetime-local"> Departure <input id="etd" type="datetime-local"></p>
+<button onclick="book()">Book berth</button>
+<button onclick="show('/visits')">Schedule</button>
+<button onclick="show('/dashboard')">Dashboard</button>
+<pre id="out" style="white-space:pre-wrap"></pre>
+<script>
+async function show(u,o){out.textContent=JSON.stringify(await (await fetch(u,o)).json(),null,2)}
+function book(){show("/visits",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({vessel:vessel.value,length:length_.value,eta:eta.value,etd:etd.value})})}
+const length_=document.getElementById("length")
+</script>
